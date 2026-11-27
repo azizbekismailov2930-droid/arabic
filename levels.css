@@ -1,0 +1,46 @@
+/* levels.css - loaded AFTER the <style> block, so it overrides only what it names */
+:root{--gold:#b9812b;--deep:#17493e;--acc:#1f6354;--bg:#f1ede3;--panel:#fbf9f3;--line:#ddd5c3}
+@media (prefers-color-scheme:dark){:root{--gold:#e0ad5a;--deep:#0f1d19;--acc:#7fc2ae;--bg:#16201c;--panel:#1f2b26;--line:#33423b}}
+
+/* HOME: big centred hero with a soft geometric pattern */
+#home .hero{max-width:none;text-align:center;padding:72px clamp(16px,4vw,40px) 56px;
+  background:
+   radial-gradient(circle at 50% 0,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),
+   repeating-conic-gradient(from 45deg at 50% 50%,transparent 0 25%,color-mix(in srgb,var(--acc) 7%,transparent) 0 50%) 0 0/46px 46px;
+  border-bottom:1px solid var(--line)}
+#home .hero-ar{color:var(--gold);text-shadow:0 4px 30px color-mix(in srgb,var(--gold) 35%,transparent)}
+#home .hero h1{font-size:clamp(32px,6vw,56px)}
+#home .hero p{margin:0 auto 28px;color:var(--ink)}
+button.b.big{background:var(--gold);color:#1b1405;font-weight:700;box-shadow:0 6px 0 color-mix(in srgb,var(--gold) 55%,#000);transition:transform .1s}
+button.b.big:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--gold) 55%,#000)}
+
+/* HOME: level roadmap */
+.path{max-width:900px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 8px}
+.path h2{text-align:center;font-size:30px}
+.steps{display:grid;gap:12px;margin-top:20px}
+.step{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;text-align:left;width:100%;font:inherit;color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;cursor:pointer}
+.step:hover:not(:disabled){border-color:var(--gold);transform:translateX(4px)}
+.step i{font:700 24px "Amiri",serif;font-style:normal;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--acc-ink)}
+.step b{display:block;font-size:20px}
+.step span{color:var(--mute)}
+.step em{font-style:normal;font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.step.done i{background:var(--ok)}
+.step.done em{color:var(--ok);border-color:var(--ok)}
+.step.open{border-color:var(--gold)}
+.step.open em{color:var(--gold);border-color:var(--gold)}
+.step:disabled{opacity:.55;cursor:not-allowed}
+.step:disabled i{background:var(--line);color:var(--mute)}
+.feat{padding-top:40px}
+
+/* LESSONS: level groups in the side menu */
+.lv{margin-bottom:16px}
+.lv-h{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:4px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.lv-h span{grid-column:1/-1;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.lv-h b{font-size:17px}
+.lv-h em{font-style:normal;color:var(--mute);align-self:end}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button:disabled:hover{background:none}
+.badge{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);font-weight:700;font-size:14px}
+.bar i{background:var(--gold)}
+@media (max-width:760px){.step{grid-template-columns:44px 1fr}.step i{width:44px;height:44px}.step em{grid-column:2}}
